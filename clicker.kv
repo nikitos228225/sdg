@@ -1,0 +1,52 @@
+#:import from_hex kivy.utils.get_color_from_hex
+#:import colormap kivy.utils.colormap
+
+
+
+#:set main_color "#F3AF12"
+#:set main_color_dark "#F37C12"
+
+
+<ButtonMenu@Button>:
+    font_size:"20sp"
+    size_hint:1,0.15
+    background_normal: ""
+    background_color: from_hex(main_color)
+    color:0,0,0,1
+    on_press:
+         self.background_color = from_hex(main_color_dark)
+    on_release:
+         self.background_color = from_hex(main.color)
+
+
+<MenuScreen>:
+    BoxLayout:
+         spacing: "20dp"
+         padding: "20dp"
+
+         canvas.before:
+         Color:
+             rgba colormap["blue"]
+         Rectangle:
+         pos: self.pos
+         size: self.size
+
+<GameScreen>:
+  BoxLayout:
+      orientation: "vertical"
+      padding: "20dp"
+      spacing: "20dp"
+
+      Label:
+          id: click_label
+          text: "Clicks: 0"
+          font_size: "30sp"
+
+      ButtonMenu:
+          text: "Back to Menu"
+          on_press: root.go_menu()
+
+<Fish>:
+    center: root.center
+    size_hint: None, None
+    size: 200, 200  
